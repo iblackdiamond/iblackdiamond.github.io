@@ -7,7 +7,7 @@
 <h1>◆ BLACKDIAMOND</h1><h2>PS4 14.04 WebKit Diagnostics — Unified Host 2.0</h2>
 <p class="warn">Diagnostics only. No exploit, jailbreak, or payload loader is included.</p>
 <section><h3>Browser</h3><pre id="browser"></pre></section>
-<section><h3>Compatibility tests</h3><button id="run">RUN ALL TESTS</button><button id="select">SELECT REPORT</button><p id="summary">Starting...</p><div id="results"></div></section>
+<section><h3>Compatibility tests</h3><button id="run">RUN ALL TESTS</button><button id="select">SELECT REPORT</button><p id="summary">Ready — press RUN ALL TESTS.</p><div id="results"></div></section>
 <section><h3>Report for troubleshooting</h3><p>Send a photo of failed tests or select the report text.</p><textarea id="report" readonly></textarea></section>
 <section><h3>Connection and troubleshooting</h3><p id="connection"></p><p>If HTTPS fails on PS4 but HTTP loads, use the working HTTP address for diagnostics. Do not enter credentials on HTTP pages.</p><button id="copy">SELECT FULL REPORT</button><p id="feedback"></p></section><section><h3>nexHEN</h3><p class="warn">LOCKED — No verified WebKit/kernel exploit chain for firmware 14.04.</p><p>PASS results indicate API availability only, not a vulnerability.</p></section>
 <p>BLACKDIAMOND Unified Diagnostics 2.0 — Offline-capable, no external dependencies.</p>
@@ -35,7 +35,8 @@ var tests=[
 ["URL API",function(){return typeof window.URL==="function";}],
 ["MutationObserver API",function(){return typeof window.MutationObserver==="function";}]
 ];
-put(el("browser"),"User Agent: "+navigator.userAgent+"\nProtocol: "+location.protocol+"\nLanguage: "+navigator.language);\nput(el("connection"),"Current protocol: "+location.protocol+" | Host: "+location.host);
+put(el("browser"),"User Agent: "+navigator.userAgent+"\nProtocol: "+location.protocol+"\nLanguage: "+navigator.language);
+put(el("connection"),"Current protocol: "+location.protocol+" | Host: "+location.host);
 function run(){
 var lines=["BLACKDIAMOND Unified Diagnostics 2.0","Date: "+new Date().toString(),"URL: "+location.href,"UA: "+navigator.userAgent,""];
 var passes=0,unavailable=0,results=el("results");while(results.firstChild)results.removeChild(results.firstChild);
@@ -50,8 +51,9 @@ lines.push("","API support does not prove a jailbreak.");
 el("report").value=lines.join("\n");
 }
 el("run").onclick=run;
-el("select").onclick=function(){el("report").focus();el("report").select();};\nel("copy").onclick=function(){el("report").focus();el("report").select();put(el("feedback"),"Report selected. Use the browser copy command, or send a photo.");};
+el("select").onclick=function(){el("report").focus();el("report").select();};
+el("copy").onclick=function(){el("report").focus();el("report").select();put(el("feedback"),"Report selected. Use the browser copy command, or send a photo.");};
 window.onerror=function(msg,src,line){el("report").value+="\nPAGE ERROR: "+msg+" line "+line;put(el("feedback"),"A page error was logged in the report.");return false;};
-run();
+// Tests run only after the RUN ALL TESTS button is pressed.
 }());
 </script></body></html>
