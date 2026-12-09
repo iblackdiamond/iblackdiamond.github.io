@@ -4,13 +4,13 @@
 <style>
 *{box-sizing:border-box}body{background:#071225;color:#e8f4ff;font:16px Arial;margin:0}main{max-width:780px;margin:auto;padding:20px}h1{color:#66cfff}section{border:1px solid #335677;background:#10213a;padding:18px;margin:14px 0;border-radius:8px}button{background:#167db1;color:white;padding:13px;border:1px solid #66b9e8;border-radius:6px;margin:5px;font-size:16px}pre,textarea{width:100%;background:#081629;color:#e8f4ff;border:1px solid #416180;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}textarea{height:240px}.warn{color:#ffd18b}.pass{color:#85e7b6}.fail{color:#ffb5a8}.result{border-bottom:1px solid #304760;padding:5px}
 </style></head><body><main>
-<h1>◆ BLACKDIAMOND</h1><h2>PS4 14.04 WebKit Diagnostics — Stable Edition</h2>
+<h1>◆ BLACKDIAMOND</h1><h2>PS4 14.04 WebKit Diagnostics — Unified Host 2.0</h2>
 <p class="warn">Diagnostics only. No exploit, jailbreak, or payload loader is included.</p>
 <section><h3>Browser</h3><pre id="browser"></pre></section>
 <section><h3>Compatibility tests</h3><button id="run">RUN ALL TESTS</button><button id="select">SELECT REPORT</button><p id="summary">Starting...</p><div id="results"></div></section>
 <section><h3>Report for troubleshooting</h3><p>Send a photo of failed tests or select the report text.</p><textarea id="report" readonly></textarea></section>
-<section><h3>nexHEN</h3><p class="warn">LOCKED — No verified WebKit/kernel exploit chain for firmware 14.04.</p><p>PASS results indicate API availability only, not a vulnerability.</p></section>
-<p>BLACKDIAMOND Diagnostics 1.0 — Offline-capable, no external dependencies.</p>
+<section><h3>Connection and troubleshooting</h3><p id="connection"></p><p>If HTTPS fails on PS4 but HTTP loads, use the working HTTP address for diagnostics. Do not enter credentials on HTTP pages.</p><button id="copy">SELECT FULL REPORT</button><p id="feedback"></p></section><section><h3>nexHEN</h3><p class="warn">LOCKED — No verified WebKit/kernel exploit chain for firmware 14.04.</p><p>PASS results indicate API availability only, not a vulnerability.</p></section>
+<p>BLACKDIAMOND Unified Diagnostics 2.0 — Offline-capable, no external dependencies.</p>
 </main><script>
 (function(){
 "use strict";
@@ -29,11 +29,15 @@ var tests=[
 ["BigInt API",function(){return typeof BigInt==="function";}],
 ["TextEncoder API",function(){return typeof TextEncoder==="function";}],
 ["Fetch API",function(){return typeof window.fetch==="function";}],
-["Web Workers API",function(){return typeof window.Worker==="function";}]
+["Web Workers API",function(){return typeof window.Worker==="function";}],
+["Local Storage API",function(){try{return typeof window.localStorage!=="undefined";}catch(e){return false;}}],
+["History API",function(){return !!(window.history&&typeof history.pushState==="function");}],
+["URL API",function(){return typeof window.URL==="function";}],
+["MutationObserver API",function(){return typeof window.MutationObserver==="function";}]
 ];
-put(el("browser"),"User Agent: "+navigator.userAgent+"\nProtocol: "+location.protocol+"\nLanguage: "+navigator.language);
+put(el("browser"),"User Agent: "+navigator.userAgent+"\nProtocol: "+location.protocol+"\nLanguage: "+navigator.language);\nput(el("connection"),"Current protocol: "+location.protocol+" | Host: "+location.host);
 function run(){
-var lines=["BLACKDIAMOND Diagnostics 1.0","Date: "+new Date().toString(),"URL: "+location.href,"UA: "+navigator.userAgent,""];
+var lines=["BLACKDIAMOND Unified Diagnostics 2.0","Date: "+new Date().toString(),"URL: "+location.href,"UA: "+navigator.userAgent,""];
 var passes=0,unavailable=0,results=el("results");while(results.firstChild)results.removeChild(results.firstChild);
 for(var i=0;i<tests.length;i++){
 var ok=false,err="";
@@ -46,8 +50,8 @@ lines.push("","API support does not prove a jailbreak.");
 el("report").value=lines.join("\n");
 }
 el("run").onclick=run;
-el("select").onclick=function(){el("report").focus();el("report").select();};
-window.onerror=function(msg,src,line){el("report").value+="\nPAGE ERROR: "+msg+" line "+line;return false;};
+el("select").onclick=function(){el("report").focus();el("report").select();};\nel("copy").onclick=function(){el("report").focus();el("report").select();put(el("feedback"),"Report selected. Use the browser copy command, or send a photo.");};
+window.onerror=function(msg,src,line){el("report").value+="\nPAGE ERROR: "+msg+" line "+line;put(el("feedback"),"A page error was logged in the report.");return false;};
 run();
 }());
 </script></body></html>
